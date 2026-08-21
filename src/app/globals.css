@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   FORTIS DESIGN TOKENS — v2, from real brand assets
+   Extracted by pixel-sampling the official logo (infinity mark) and the
+   provided hero style reference. Documented HEX/RGB/HSL/CMYK values live in
+   /BRAND-COLORS.md. If Fortis provides a different official spec later,
+   this is the only file to edit — every component reads from these
+   variables.
+   ========================================================================== */
+:root {
+  /* Core surface */
+  --fortis-bg: #0d1420;        /* page background — institutional navy */
+  --fortis-bg-raised: #121a2c; /* slightly elevated panels (footer, CTA band) */
+
+  /* Text */
+  --fortis-heading: #ffffff;   /* headlines */
+  --fortis-body: #bfd4e7;      /* body copy, subheadlines */
+  --fortis-muted: #7e93ac;     /* captions, deemphasized text */
+
+  /* Accent (gold, from logo/hero reference) */
+  --fortis-accent: #d5ae75;        /* solid buttons, eyebrows, active states */
+  --fortis-accent-soft: #edd492;   /* lighter gold — italic accent text */
+  --fortis-accent-strong: #c39c5f; /* button hover */
+
+  /* Chrome (from the infinity mark itself) */
+  --fortis-chrome-1: #cde0ef; /* highlight */
+  --fortis-chrome-2: #8c8c8a; /* mid */
+  --fortis-chrome-3: #252019; /* shadow */
+
+  --fortis-line: rgba(255, 255, 255, 0.12); /* hairline borders on dark */
+
+  /* Per-unit accent colors — lightened so they read against navy;
+     hue directions kept analogous to the v1 provisional set. */
+  --unit-health: #6fa39a;
+  --unit-legacy: #7c93b8;
+  --unit-wellfinance: #7da88c;
+  --unit-elige: #b97575;
+  --unit-strategicbi: #6b84a6;
+  --unit-aura: #9b8fc4;
+
+  --font-display: "Fraunces", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+* {
+  border-color: var(--fortis-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--fortis-bg);
+  color: var(--fortis-body);
+}
+
+/* Selection color tuned for the dark theme */
+::selection {
+  background-color: var(--fortis-accent);
+  color: var(--fortis-bg);
+}
+
+/* Visible keyboard focus everywhere — accessibility floor per section 32/38 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--fortis-accent);
+  outline-offset: 3px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fortis-reveal 0.7s ease forwards;
+}
+
+@keyframes fortis-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
