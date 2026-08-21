@@ -33,11 +33,10 @@ Open http://localhost:3000.
 2. In Netlify: **Add new site → Import an existing project** → select the repo.
    `netlify.toml` already sets the build command and the `@netlify/plugin-nextjs`
    plugin — no manual config needed.
-3. **Enable the lead form once, manually:** Netlify Forms are detected from
-   the static HTML at build time. After the first deploy, go to
+3. **Confirm the lead form after the first deploy:** Netlify detects the
+   static form definition in `public/__forms.html`, while the interactive
+   Next.js form submits to that endpoint with AJAX. In Netlify, open
    **Site settings → Forms** and confirm `strategic-conversation` is listed.
-   If it isn't, redeploy — the form (`src/app/contact/page.tsx`) is a plain
-   HTML `<form data-netlify="true">`, which is what Netlify's crawler needs.
 4. Leads land in **Netlify → Forms → strategic-conversation**. You can wire
    a Slack/email notification from there with zero backend code, and swap
    it for a real CRM integration later without touching the form UI.
