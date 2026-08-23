@@ -7,7 +7,7 @@ export const primaryNav = [
     children: topLevelUnits.map((u) => ({ label: u.name, href: `/${u.slug}` })),
   },
   { label: "Transformation", href: "/transformation" },
-  { label: "Insights", href: "/insights" },
+  { label: "Newsletter", href: "/newsletter" },
   { label: "About", href: "/about" },
   { label: "Global", href: "/global-presence" },
   { label: "Contact", href: "/contact" },

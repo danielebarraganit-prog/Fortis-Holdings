@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { Unit, getSubUnits, units } from "@/config/units";
+import { getTestimonialsForUnit } from "@/config/testimonials";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { Testimonials } from "@/components/sections/Testimonials";
 
 export function UnitPageTemplate({ unit }: { unit: Unit }) {
   const subUnits = getSubUnits(unit.slug);
+  const unitTestimonials = getTestimonialsForUnit(unit.slug);
   const crossSell = units.filter((u) => u.slug !== unit.slug && !u.parentSlug && u.parentSlug !== unit.slug).slice(0, 3);
 
   return (
@@ -81,6 +84,8 @@ export function UnitPageTemplate({ unit }: { unit: Unit }) {
           </Container>
         </section>
       )}
+
+      {unitTestimonials.length > 0 && <Testimonials items={unitTestimonials} showComingSoon={false} />}
 
       <CtaBand headline={unit.cta.label} />
     </>

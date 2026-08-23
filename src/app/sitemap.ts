@@ -3,7 +3,7 @@ import { units } from "@/config/units";
 
 const BASE_URL = "https://www.fortisholdings.com"; // update once the real domain is confirmed
 
-const staticRoutes = ["", "/about", "/ecosystem", "/transformation", "/insights", "/global-presence", "/contact"];
+const staticRoutes = ["", "/about", "/ecosystem", "/transformation", "/newsletter", "/global-presence", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const unitRoutes = units.map((u) => (u.parentSlug ? `/${u.parentSlug}/${u.slug}` : `/${u.slug}`));
